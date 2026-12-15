@@ -147,3 +147,13 @@ section{background:var(--p);border-radius:10px;padding:16px;margin-bottom:14px}h
 /* Aumenta a logo do campeonato na barra superior da tela de partida, mantendo sua posição */
 .mv .cbox{ /* logo do torneio permanece no canto inferior esquerdo */ }
 .mv + .cbox img,.mv ~ .cbox img{height:112px;width:auto;max-width:220px;object-fit:contain}
+
+/* Apex Cup: cenário vermelho da transmissão e identidade fixa */
+body.ov.dr:has(.apex-overlay){background:#a90020!important}
+.apex-overlay{background:radial-gradient(ellipse at 50% 48%,#ff5a00 0%,#ed2500 38%,#b90035 76%,#79001f 100%);}
+.apex-overlay:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 8deg at 50% 52%,#ff5b0018 0deg 8deg,transparent 8deg 19deg);}
+.apex-team,.apex-center{position:relative;z-index:1}
+.apex-cam-slot{background:#000;border-radius:34px;height:42vh;position:relative}
+.apex-cam-slot:after{content:"";position:absolute;left:43%;bottom:22px;width:24%;height:8px;background:#ed2100}
+.apex-logo{min-height:250px;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:24px 10px;background:#050505 url('assets/apex-cup.svg') center 20px/150px 150px no-repeat;padding-top:175px;font-size:30px;font-style:italic;}
+.apex-logo strong{font-size:30px}.apex-logo span{font-size:28px}
