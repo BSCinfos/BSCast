@@ -10,6 +10,7 @@ const im=(k,c)=>ICONS[k]?`<img class="${c}" src="${ICONS[k]}" alt="">`:'';
 const gp=(k,c)=>c?`<div class=bg>${im(k,'bi')}<div class=bs>${c}</div></div>`:'';
 const hide=`onerror="this.parentNode.style.display='none'"`;
 const BRAND=`<div class=brand><img src=assets/brand-icon.png alt="" ${hide}><svg viewBox="0 0 10 10"><path d="M1.5 1.5L8.5 8.5M8.5 1.5L1.5 8.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><img src=assets/brand-bs.png alt="" ${hide}></div>`;
+const APEX_BG=Promise.all([1,2,3,4].map(n=>fetch('assets/apex-bg-'+n+'.txt?v=1').then(r=>{if(!r.ok)throw new Error('Apex background part '+n+' unavailable');return r.text()}))).then(parts=>{const data=parts.join('').replace(/\\s/g,'');if(data.length!==29712||!data.startsWith('UklGRgRXAABX'))throw new Error('Invalid Apex reference background data');return 'url("data:image/webp;base64,'+data+'")'});
 function draw(s){window.ST=s;const ph=s.ph,only=Q.get('only');
  if(!s.tm||(ph!='draft'&&ph!='match')||(only&&only!=ph)){o.innerHTML='';return}
  const d=s.apexMode?true:ph=='draft',m=s.mp[s.cur]||{},tn=s.type=='torneio';if(!tn)s.gb=false;
@@ -21,18 +22,23 @@ function draw(s){window.ST=s;const ph=s.ph,only=Q.get('only');
   return d?`<div class="pnl t${t}"><div class=ph>${t?`<span>${x[t].nm}</span>${x[t].lg}`:`${x[t].lg}<span>${x[t].nm}</span>`}</div><div class="hf t${t}">${t?p+k:k+p}</div></div>`
   :`<div class="hf t${t}">${t?[p,b,g].join(''):[g,b,p].join('')}</div>`};
  if(s.apexMode){
- const slot=k=>{const id=s.sl[k],b=id&&BR[id];return '<div class="apex-slot '+(b?'filled':'')+'">'+(b?'<img src="'+b.i+'" alt="'+h(b.n)+'">':'')+'</div>'};
+ const slot=k=>{
+  const id=s.sl[k],b=id&&BR[id];
+  return '<div class="apex-slot '+(b?'filled':'')+'">'+(b?'<img src="'+b.i+'" alt="'+h(b.n)+'">':'')+'</div>';
+ };
  const makeSide=t=>{
   const bans=[0,1,2].map(i=>slot('b'+t+'_'+i)).join('');
   let picks='';
   [0,1,2,3,4,5].filter(i=>OWN(s.first)[i]===t).forEach((i,k)=>{
-   picks+='<div class="apex-player">'+(t===s.first&&k===0?coin(t):'')+slot('p'+i)+'<span>'+h(s.tm[t].p[k]||'')+'</span></div>';
+   picks+='<div class="apex-player">'+(t===s.first&&k===0?coin(t):'')+slot('p'+i)+'</div>';
   });
   return '<section class="apex-team t'+t+'"><div class="apex-bans">'+bans+'</div><div class="apex-picks">'+picks+'</div></section>';
  };
- o.innerHTML='<div class="apex-overlay">'+makeSide(0)+makeSide(1)
-  +'<div class="apex-center"><div class="apex-mode">'+(m.mi?'<img src="'+m.mi+'" alt="">':'')+'</div>'
-  +'<div class="apex-map">'+h(m.mn||'')+'</div></div></div>';return
+ o.innerHTML='<div class="apex-overlay">'+makeSide(0)+makeSide(1)+
+  '<div class="apex-center">'+(m.mi?'<div class="apex-mode"><img src="'+m.mi+'" alt=""></div>':'')+
+  '<div class="apex-map">'+h(m.mn||'')+'</div></div></div>';
+ APEX_BG.then(bg=>{const el=o.querySelector('.apex-overlay');if(el)el.style.backgroundImage=bg}).catch(err=>console.error('Apex background failed:',err));
+ return
 }o.innerHTML=d?`<div class=dv2>${H(0)}<div class=cn><div class=sc2><b>${s.sc[0]}</b><img class=vs src=assets/vs.png alt="VS"><b>${s.sc[1]}</b></div>
  <div class=mrow>${m.mi?`<img src="${m.mi}" alt="">`:''}<b>${h(m.mo)}</b></div><span class=mp>${h(m.mn)}</span>
  <div class=crow>${cl?`<img src="${cl}" alt="">`:''}<span>${tn?h(s.ch.n):'Scrim'}</span></div><small>${tn?'Jogo '+(s.cur+1)+(s.ch.ph?' · '+h(s.ch.ph):''):''}</small></div>${H(1)}</div>`
