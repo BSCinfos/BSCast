@@ -164,3 +164,26 @@ body.ov.dr:has(.apex-overlay){background:#a90020!important}
 .apex-logo{width:100%;min-height:0;height:260px;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;}
 .apex-logo .apex-brand{display:block;width:100%;height:100%;object-fit:contain;}
 .apex-team,.apex-center{position:relative;z-index:1}
+
+/* Apex Cup: composição baseada nas posições exatas da arte de referência */
+.apex-overlay{position:absolute!important;inset:0!important;display:block!important;width:1920px;height:1080px;padding:0!important;margin:0!important;overflow:hidden;background:#b0002b url('assets/apex-layout.svg?v=1') center center/100% 100% no-repeat!important}
+.apex-overlay:before{display:none!important;content:none!important}
+.apex-team{position:absolute!important;inset:0!important;display:block!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;pointer-events:none}
+.apex-team .apex-bans,.apex-team .apex-picks{position:absolute!important;display:flex!important;align-items:center!important}
+.apex-team .apex-bans{left:28px;top:610px;width:334px;height:104px;gap:7px;justify-content:flex-start}
+.apex-team.t1 .apex-bans{left:auto;right:28px;justify-content:flex-end}
+.apex-bans .apex-slot{width:106px;height:104px;flex:0 0 106px}
+.apex-team .apex-picks{left:28px;right:auto;top:736px;width:674px;height:236px;gap:16px;justify-content:flex-start;align-items:flex-start}
+.apex-team.t1 .apex-picks{left:auto;right:28px;justify-content:flex-end}
+.apex-player{position:relative!important;display:flex!important;flex:0 0 214px!important;width:214px!important;height:236px!important;flex-direction:column!important;align-items:center!important;gap:3px!important;padding:0!important;margin:0!important}
+.apex-slot{display:block;position:relative;flex:none;overflow:hidden;border:0;border-radius:3px;background:transparent}
+.apex-slot.filled{background:#060711;border:4px solid #050505}
+.apex-slot img{display:block;width:100%;height:100%;object-fit:cover}
+.apex-bans .apex-slot.filled img{filter:grayscale(1) brightness(.78)}
+.apex-player .apex-slot{width:214px;height:210px;border:4px solid #050505}
+.apex-player span{display:block;width:100%;font-size:18px;line-height:22px;text-align:center;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apex-player .coin{position:absolute;z-index:4;top:-17px;left:4px;height:44px;filter:drop-shadow(0 2px 3px #000)}
+.apex-center{position:absolute!important;inset:0!important;display:block!important;pointer-events:none}
+.apex-mode{position:absolute;left:899px;top:517px;width:124px;height:119px;background:#050505;display:grid;place-items:center;padding:0;margin:0}
+.apex-mode img{display:block;max-width:82%;max-height:82%;object-fit:contain}
+.apex-map{position:absolute;left:752px;top:662px;width:420px;height:52px;background:#050505;color:#fff;display:flex;align-items:center;justify-content:center;padding:2px 8px;font-size:24px;line-height:1.1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
