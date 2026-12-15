@@ -31,8 +31,8 @@
 <g fill="none" stroke="#ff9000" stroke-width="4" opacity=".22"><path d="M0 449H203L268 466H0"/><path d="M1600 449H1394L1334 468H1600"/><path d="M0 735L220 775L0 804"/><path d="M1600 725L1380 770L1600 812"/></g>
 <rect x="30" y="49" width="712" height="385" rx="40" fill="#020207"/>
 <rect x="858" y="49" width="712" height="385" rx="40" fill="#020207"/>
-<rect x="336" y="381" width="165" height="30" fill="url(#red)"/>
-<rect x="1099" y="381" width="165" height="30" fill="url(#red)"/>
+
+
 <use href="#ban" x="24" y="498"/><use href="#ban" x="116" y="498"/><use href="#ban" x="208" y="498"/>
 <use href="#ban" x="1299" y="498"/><use href="#ban" x="1391" y="498"/><use href="#ban" x="1483" y="498"/>
 <use href="#pick" x="24" y="600"/><use href="#pick" x="212" y="600"/><use href="#pick" x="402" y="600"/>
