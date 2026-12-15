@@ -213,7 +213,7 @@ body.ov.dr:has(.apex-overlay){background:#a90020!important}
 .apex-logo{display:none!important}
 
 /* Apex Cup — composição de referência */
-.apex-overlay{background:#b0002c url('assets/apex-layout.svg?v=3') center/100% 100% no-repeat!important}
+.apex-overlay{background:#b0002c url('assets/apex-layout.svg?v=4') center/100% 100% no-repeat!important}
 .apex-overlay:before{display:none!important;content:none!important}
 .apex-team{position:absolute!important;inset:0!important;display:block!important;width:1920px!important;height:1080px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;pointer-events:none}
 .apex-team .apex-cam{display:none!important}
