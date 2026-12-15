@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><title>BSCast overlay</title>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel=stylesheet><link rel=stylesheet href=style.css?v=20>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel=stylesheet><link rel=stylesheet href=style.css?v=21>
 <body class=ov><div id=o></div><div id=hk hidden><b>Atalhos (F2 fecha)</b><div id=ky></div><small>Clique no campo e aperte a tecla. Shift + tecla desfaz.</small></div>
 <script src=config.js?v=9></script><script src=common.js?v=9></script><script>
 // Use como Fonte de navegador do OBS: o fundo é realmente transparente. ?preview=1 = janela de prévia (cor sólida; &bg=ff00ff muda a cor). ?only=draft|match. F2 = atalhos.
@@ -23,15 +23,19 @@ function draw(s){window.ST=s;const ph=s.ph,only=Q.get('only');
  if(s.apexMode){
  const activePick=s.ck&&s.ck[0]==='p'?s.ck:'';
  const slot=k=>{
+  const id=s.sl[k],b=id&&BR[id];
+  return '<div class="apex-slot '+(b?'filled':'')+'">'+(b?'<img class="apex-ban-art" src="'+b.i+'" alt="'+h(b.n)+'">':'')+'</div>';
+ };
+ const pickFrame=k=>{
   const id=s.sl[k],b=id&&BR[id],isCurrent=k===activePick&&Number(s.tp)>0;
   const count=isCurrent?'<span class="cd apex-pick-timer">'+Math.max(0,Math.ceil(Number(s.tp)-(Date.now()-Number(s.t0||Date.now()))/1000))+'</span>':'';
-  return '<div class="apex-slot '+(b?'filled':'')+'">'+(b?'<img class="'+(k[0]==='p'?'apex-pick-art':'apex-ban-art')+'" src="'+b.i+'" alt="'+h(b.n)+'">':'')+count+'</div>';
+  return '<div class="apex-pick-frame">'+(b?'<img class="apex-pick-image" src="'+b.i+'" alt="'+h(b.n)+'">':'')+count+'</div>';
  };
  const makeSide=t=>{
   const bans=[0,1,2].map(i=>slot('b'+t+'_'+i)).join('');
   let picks='';
   [0,1,2,3,4,5].filter(i=>OWN(s.first)[i]===t).forEach((i,k)=>{
-   picks+='<div class="apex-player">'+(t===s.first&&k===0?coin(t):'')+slot('p'+i)+'<span class="apex-player-name">'+h((s.tm[t].p&&s.tm[t].p[k])||('Player '+(k+1)))+'</span></div>';
+   picks+='<div class="apex-player">'+(t===s.first&&k===0?coin(t):'')+pickFrame('p'+i)+'<div class="apex-pick-label">'+h((s.tm[t].p&&s.tm[t].p[k])||('Player '+(k+1)))+'</div></div>';
   });
   return '<section class="apex-team t'+t+'"><div class="apex-bans">'+bans+'</div><div class="apex-picks">'+picks+'</div></section>';
  };
