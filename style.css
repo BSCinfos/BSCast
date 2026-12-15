@@ -157,3 +157,10 @@ body.ov.dr:has(.apex-overlay){background:#a90020!important}
 .apex-cam-slot:after{content:"";position:absolute;left:43%;bottom:22px;width:24%;height:8px;background:#ed2100}
 .apex-logo{min-height:250px;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:24px 10px;background:#050505 url('assets/apex-cup.svg') center 20px/150px 150px no-repeat;padding-top:175px;font-size:30px;font-style:italic;}
 .apex-logo strong{font-size:30px}.apex-logo span{font-size:28px}
+
+/* Apex.Cup: moldura de transmissão vermelha/laranja */
+.apex-overlay{background:radial-gradient(ellipse at 50% 48%,#ff6800 0%,#ff3b00 34%,#df1600 62%,#a90035 100%);}
+.apex-overlay:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 8deg at 50% 52%,#ff8a001f 0deg 7deg,transparent 7deg 17deg);}
+.apex-logo{width:100%;min-height:0;height:260px;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;}
+.apex-logo .apex-brand{display:block;width:100%;height:100%;object-fit:contain;}
+.apex-team,.apex-center{position:relative;z-index:1}
