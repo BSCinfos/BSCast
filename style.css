@@ -344,3 +344,18 @@ body.ov.dr:has(.apex-overlay){background:#a90020!important}
  transform:scale(1.09)!important;
  transform-origin:center center!important;
 }
+
+/* Apex: stronger crop for pick portraits */
+.apex-player .apex-slot img.apex-pick-art{
+ position:absolute!important;
+ left:0!important;
+ top:0!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:center center!important;
+ transform:scale(1.18)!important;
+ transform-origin:50% 50%!important;
+}
