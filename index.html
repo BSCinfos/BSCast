@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><title>BSCast</title><link rel=stylesheet href=style.css?v=9>
 <body class=ctl><header><img src=assets/logo1.png height=40 alt=""><h1>BSCast</h1><span id=ap>carregando dados…</span><button onclick="openOv()">Abrir tela secundária (prévia)</button><button class=sec onclick="enterApex()">♛ Apex.Cup</button><button class=sec onclick="newMatch()">Nova partida</button><button class=sec onclick="copyOv()">Copiar link p/ OBS (fundo transparente)</button></header>
 <div id=st></div><div id=app></div>
-<script src=config.js?v=8></script><script src=common.js?v=8></script><script>
+<script src=config.js?v=9></script><script src=common.js?v=9></script><script>
 const NM=['Tipo','Campeonato','Times','Mapas','Regras','Draft e transmissão'];
 const mkS=()=>({type:'torneio',bo:3,ch:{n:'',l:'',ph:''},tp:0,ck:'',t0:0,tm:[{n:'Time Azul',l:'',p:['Player 1','Player 2','Player 3']},{n:'Time Vermelho',l:'',p:['Player 4','Player 5','Player 6']}],mp:[],cur:0,first:0,gb:false,sl:{},sc:[0,0],rd:[0,0],ph:'setup',apexMode:false});let S=mkS(),TL=false,UT='',ET='',MAPS=[],step=0,A='',Q='',MQ='',MS=0,MD='',ready=0;
 const $=i=>document.getElementById(i),save=()=>{S.ch.l=S.ch.l||ICONS.default;S.tm.forEach(t=>t.l=t.l||ICONS.default);fixck();push(S)},tn=()=>S.type=='torneio',e=s=>String(s).replace(/"/g,'&quot;');
