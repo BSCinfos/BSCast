@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><title>BSCast overlay</title>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel=stylesheet><link rel=stylesheet href=style.css?v=14>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel=stylesheet><link rel=stylesheet href=style.css?v=15>
 <body class=ov><div id=o></div><div id=hk hidden><b>Atalhos (F2 fecha)</b><div id=ky></div><small>Clique no campo e aperte a tecla. Shift + tecla desfaz.</small></div>
 <script src=config.js?v=9></script><script src=common.js?v=9></script><script>
 // Use como Fonte de navegador do OBS: o fundo é realmente transparente. ?preview=1 = janela de prévia (cor sólida; &bg=ff00ff muda a cor). ?only=draft|match. F2 = atalhos.
@@ -25,17 +25,19 @@ function draw(s){window.ST=s;const ph=s.ph,only=Q.get('only');
   const id=s.sl[k],b=id&&BR[id];
   return '<div class="apex-slot '+(b?'filled':'')+'">'+(b?'<img src="'+b.i+'" alt="'+h(b.n)+'">':'')+'</div>';
  };
+ const activeTeam=s.ck&&s.ck[0]==='p'?OWN(s.first)[Number(s.ck.slice(1))]:-1;
+ const timer=t=>'<div class="apex-timer t'+t+'">'+(activeTeam===t&&Number(s.tp)>0?'<span class="cd">'+Math.max(0,Math.ceil(Number(s.tp)-(Date.now()-Number(s.t0||Date.now()))/1000))+'</span>':'')+'</div>';
  const makeSide=t=>{
   const bans=[0,1,2].map(i=>slot('b'+t+'_'+i)).join('');
   let picks='';
   [0,1,2,3,4,5].filter(i=>OWN(s.first)[i]===t).forEach((i,k)=>{
-   picks+='<div class="apex-player">'+(t===s.first&&k===0?coin(t):'')+slot('p'+i)+'</div>';
+   picks+='<div class="apex-player">'+(t===s.first&&k===0?coin(t):'')+slot('p'+i)+'<span class="apex-player-name">'+h((s.tm[t].p&&s.tm[t].p[k])||('Player '+(k+1)))+'</span></div>';
   });
   return '<section class="apex-team t'+t+'"><div class="apex-bans">'+bans+'</div><div class="apex-picks">'+picks+'</div></section>';
  };
  o.innerHTML='<div class="apex-overlay">'+makeSide(0)+makeSide(1)+
   '<div class="apex-center">'+(m.mi?'<div class="apex-mode"><img src="'+m.mi+'" alt=""></div>':'')+
-  '<div class="apex-map">'+h(m.mn||'')+'</div><div class="apex-logo"><img src="assets/apex-cup.svg?v=2" alt="APEX.CUP"></div></div></div>';
+  '<div class="apex-map">'+h(m.mn||'')+'</div><div class="apex-logo"><img src="assets/apex-cup.svg?v=2" alt="APEX.CUP"></div>'+timer(0)+timer(1)+'</div></div>';
 
  return
 }o.innerHTML=d?`<div class=dv2>${H(0)}<div class=cn><div class=sc2><b>${s.sc[0]}</b><img class=vs src=assets/vs.png alt="VS"><b>${s.sc[1]}</b></div>
