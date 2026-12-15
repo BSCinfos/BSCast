@@ -3,7 +3,7 @@ const API=['https://api.brawlapi.com/v1/','https://api.brawlify.com/v1/'];
 let BR={},BRL=[];
 const h=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function j(u,f){const k='c2_'+u;for(const a of API){try{const r=await fetch(a+u);if(!r.ok)throw r.status;const l=(await r.json()).list.map(f).filter(Boolean);try{localStorage[k]=JSON.stringify(l)}catch{}return l}catch(e){console.warn('API falhou:',a+u,e)}}return JSON.parse(localStorage[k]||'[]')}
-async function loadBr(){BRL=(await j('brawlers',b=>({id:b.id,name:b.name,img:b.imageUrl2||b.imageUrl}))).sort((a,b)=>a.name.localeCompare(b.name));BRL.forEach(b=>BR[b.id]={n:b.name,i:b.img});return BRL}
+async function loadBr(){BRL=(await j('brawlers',b=>({id:b.id,name:b.name,img:b.imageUrl2||b.imageUrl}))).filter(b=>b.name.toLowerCase()!=='buzz lightyear').sort((a,b)=>a.name.localeCompare(b.name));BRL.forEach(b=>BR[b.id]={n:b.name,i:b.img});return BRL}
 const loadMaps=()=>j('maps',m=>m.gameMode&&{id:m.id,name:m.name,img:m.imageUrl,mode:m.gameMode.name,mimg:m.gameMode.imageUrl,off:m.disabled});
 // Sem servidor: painel e overlay trocam estado via localStorage + BroadcastChannel (mesma origem)
 const CH=new BroadcastChannel('bscast');
