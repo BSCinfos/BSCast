@@ -211,3 +211,28 @@ body.ov.dr:has(.apex-overlay){background:#a90020!important}
 .apex-mode img{display:block!important;width:82%!important;height:82%!important;max-width:82%!important;max-height:82%!important;object-fit:contain!important}
 .apex-map{position:absolute!important;left:752px!important;top:662px!important;width:420px!important;height:52px!important;padding:2px 8px!important;margin:0!important;border:0!important;background:transparent!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:24px!important;line-height:1.1!important;font-family:'Lilita One',sans-serif!important;font-weight:700!important;text-align:center!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;box-sizing:border-box!important}
 .apex-logo{display:none!important}
+
+/* Apex Cup — composição de referência */
+.apex-overlay{background:#b0002c url('assets/apex-layout.svg?v=3') center/100% 100% no-repeat!important}
+.apex-overlay:before{display:none!important;content:none!important}
+.apex-team{position:absolute!important;inset:0!important;display:block!important;width:1920px!important;height:1080px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;pointer-events:none}
+.apex-team .apex-cam{display:none!important}
+.apex-team .apex-bans,.apex-team .apex-picks{position:absolute!important;display:flex!important;align-items:center!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important}
+.apex-team .apex-bans{left:29px!important;right:auto!important;top:610px!important;width:328px!important;height:104px!important;gap:5px!important;justify-content:flex-start!important}
+.apex-team.t1 .apex-bans{left:auto!important;right:35px!important;justify-content:flex-start!important}
+.apex-bans .apex-slot{width:106px!important;height:104px!important;flex:0 0 106px!important;border:0!important;border-radius:0!important;background:transparent!important}
+.apex-team .apex-picks{left:29px!important;right:auto!important;top:736px!important;width:670px!important;height:220px!important;gap:13px!important;justify-content:flex-start!important;align-items:flex-start!important}
+.apex-team.t1 .apex-picks{left:auto!important;right:25px!important;justify-content:flex-start!important}
+.apex-player{position:relative!important;display:block!important;flex:0 0 214px!important;width:214px!important;height:214px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important}
+.apex-slot{display:block!important;position:relative!important;width:100%!important;height:100%!important;flex:none!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:transparent!important;box-sizing:border-box!important}
+.apex-slot.filled{border:4px solid #050505!important;background:#060711!important}
+.apex-slot img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.apex-bans .apex-slot.filled img{filter:grayscale(1) brightness(.8)}
+.apex-player .coin{position:absolute!important;z-index:5!important;top:-18px!important;left:4px!important;height:44px!important;width:auto!important;filter:drop-shadow(0 2px 3px #000)}
+.apex-player span{display:none!important}
+.apex-center{position:absolute!important;inset:0!important;display:block!important;width:1920px!important;height:1080px!important;pointer-events:none!important}
+.apex-mode{position:absolute!important;left:899px!important;top:517px!important;width:125px!important;height:119px!important;padding:0!important;margin:0!important;border:0!important;background:#05050a!important;display:grid!important;place-items:center!important}
+.apex-mode img{display:block!important;width:82%!important;height:82%!important;max-width:82%!important;max-height:82%!important;object-fit:contain!important}
+.apex-map{position:absolute!important;left:752px!important;top:662px!important;width:420px!important;height:52px!important;padding:2px 8px!important;margin:0!important;border:0!important;background:transparent!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:24px!important;line-height:1.1!important;font-family:'Lilita One',sans-serif!important;font-weight:700!important;text-align:center!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;box-sizing:border-box!important}
+.apex-logo{position:absolute!important;left:752px!important;top:739px!important;width:420px!important;height:318px!important;display:block!important;margin:0!important;padding:0!important;background:#030307!important;overflow:hidden!important}
+.apex-logo img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important}
