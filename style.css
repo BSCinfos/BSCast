@@ -333,3 +333,14 @@ body.ov.dr:has(.apex-overlay){background:#a90020!important}
  text-shadow:0 2px 3px #050505!important;
  z-index:4!important
 }
+
+/* Remove the transparent/letterboxed strip at the bottom of portrait artwork */
+.apex-player .apex-slot{background:#050505!important;overflow:hidden!important}
+.apex-player .apex-slot img{
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+ object-position:center center!important;
+ transform:scale(1.09)!important;
+ transform-origin:center center!important;
+}
